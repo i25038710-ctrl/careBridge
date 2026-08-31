@@ -20,3 +20,13 @@
 # Office temporary files
 **/~$*.docx
 **/~$*.pptx
+
+# Coursework documents remain local; GitHub contains only the runnable code project
+00_Instructions/
+01_Research/
+02_Report/
+04_Presentation/
+05_Submission/
+PROJECT_SCOPE.md
+README.md
+REQUIREMENTS_AUDIT.md
