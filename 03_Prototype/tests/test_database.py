@@ -26,6 +26,19 @@ class DatabaseTests(unittest.TestCase):
         reference = self.db.create_ticket("Demo Staff", "Printer", "Normal", "Printer queue is stuck")
         self.assertTrue(reference.startswith("IT-"))
 
+    def test_telegram_user_defaults_to_patient(self):
+        profile = self.db.upsert_telegram_user(123, "+60 12-345 6789", "Demo User")
+        self.assertEqual(profile["role_type"], "patient")
+        self.assertEqual(self.db.telegram_user(123)["phone"], "+60123456789")
+
+    def test_registered_phone_is_assigned_doctor_role(self):
+        self.db.register_doctor("+60 12-345 6789", "Dr. Demo")
+        profile = self.db.upsert_telegram_user(456, "+60123456789", "Telegram Name")
+        self.assertEqual(profile["role_type"], "doctor")
+        self.assertEqual(profile["user_alias"], "Dr. Demo")
+        self.assertTrue(self.db.deactivate_doctor("+60123456789"))
+        self.assertEqual(self.db.telegram_user(456)["role_type"], "patient")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -9,6 +9,16 @@ import sqlite3
 import uuid
 
 
+def normalize_phone(phone: str) -> str:
+    """Normalize a phone number for exact registry matching."""
+    value = phone.strip()
+    prefix = "+" if value.startswith("+") else ""
+    digits = "".join(character for character in value if character.isdigit())
+    if not 8 <= len(digits) <= 15:
+        raise ValueError("Phone number must contain between 8 and 15 digits.")
+    return prefix + digits
+
+
 class HospitalDatabase:
     def __init__(self, path: str | Path = "carebridge.db") -> None:
         self.path = str(path)
@@ -70,6 +80,20 @@ class HospitalDatabase:
                     entity_reference TEXT,
                     details TEXT NOT NULL,
                     created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+                );
+                CREATE TABLE IF NOT EXISTS doctor_registry (
+                    phone TEXT PRIMARY KEY,
+                    doctor_name TEXT NOT NULL,
+                    active INTEGER NOT NULL DEFAULT 1,
+                    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+                );
+                CREATE TABLE IF NOT EXISTS telegram_users (
+                    telegram_id INTEGER PRIMARY KEY,
+                    phone TEXT NOT NULL,
+                    role_type TEXT NOT NULL CHECK(role_type IN ('patient', 'doctor')),
+                    user_alias TEXT NOT NULL,
+                    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+                    updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
                 );
                 """
             )
@@ -216,3 +240,66 @@ class HospitalDatabase:
                 (limit,),
             ).fetchall()
             return [dict(row) for row in rows]
+
+    def register_doctor(self, phone: str, doctor_name: str) -> str:
+        normalized = normalize_phone(phone)
+        name = doctor_name.strip()
+        if not name:
+            raise ValueError("Doctor name is required.")
+        with self.connection() as db:
+            db.execute(
+                """INSERT INTO doctor_registry(phone, doctor_name, active) VALUES (?, ?, 1)
+                   ON CONFLICT(phone) DO UPDATE SET doctor_name = excluded.doctor_name, active = 1""",
+                (normalized, name),
+            )
+            db.execute(
+                """UPDATE telegram_users SET role_type = 'doctor', user_alias = ?, updated_at = CURRENT_TIMESTAMP
+                   WHERE phone = ?""",
+                (name, normalized),
+            )
+        return normalized
+
+    def deactivate_doctor(self, phone: str) -> bool:
+        normalized = normalize_phone(phone)
+        with self.connection() as db:
+            changed = db.execute(
+                "UPDATE doctor_registry SET active = 0 WHERE phone = ? AND active = 1", (normalized,)
+            ).rowcount
+            db.execute(
+                """UPDATE telegram_users SET role_type = 'patient', updated_at = CURRENT_TIMESTAMP
+                   WHERE phone = ?""",
+                (normalized,),
+            )
+        return changed == 1
+
+    def doctor_by_phone(self, phone: str) -> dict | None:
+        normalized = normalize_phone(phone)
+        with self.connection() as db:
+            row = db.execute(
+                "SELECT phone, doctor_name FROM doctor_registry WHERE phone = ? AND active = 1", (normalized,)
+            ).fetchone()
+            return dict(row) if row else None
+
+    def upsert_telegram_user(self, telegram_id: int, phone: str, fallback_alias: str) -> dict:
+        normalized = normalize_phone(phone)
+        doctor = self.doctor_by_phone(normalized)
+        role = "doctor" if doctor else "patient"
+        alias = doctor["doctor_name"] if doctor else fallback_alias.strip() or f"Patient {telegram_id}"
+        with self.connection() as db:
+            db.execute(
+                """INSERT INTO telegram_users(telegram_id, phone, role_type, user_alias)
+                   VALUES (?, ?, ?, ?)
+                   ON CONFLICT(telegram_id) DO UPDATE SET phone = excluded.phone,
+                   role_type = excluded.role_type, user_alias = excluded.user_alias,
+                   updated_at = CURRENT_TIMESTAMP""",
+                (telegram_id, normalized, role, alias),
+            )
+        return {"telegram_id": telegram_id, "phone": normalized, "role_type": role, "user_alias": alias}
+
+    def telegram_user(self, telegram_id: int) -> dict | None:
+        with self.connection() as db:
+            row = db.execute(
+                "SELECT telegram_id, phone, role_type, user_alias FROM telegram_users WHERE telegram_id = ?",
+                (telegram_id,),
+            ).fetchone()
+            return dict(row) if row else None
