@@ -1,0 +1,100 @@
+text,intent,split,synthetic
+book an appointment,appointment_book,train,true
+i need a clinic appointment,appointment_book,train,true
+show me available appointment slots,appointment_book,train,true
+can i schedule a visit,appointment_book,train,true
+make a new booking,appointment_book,train,true
+i want to see a doctor,appointment_book,train,true
+cancel my appointment,appointment_cancel,train,true
+remove my clinic booking,appointment_cancel,train,true
+i cannot attend my appointment,appointment_cancel,train,true
+delete the booking,appointment_cancel,train,true
+call off my hospital visit,appointment_cancel,train,true
+cancel booking reference,appointment_cancel,train,true
+reschedule my appointment,appointment_reschedule,train,true
+change my appointment time,appointment_reschedule,train,true
+move my clinic booking,appointment_reschedule,train,true
+choose another appointment date,appointment_reschedule,train,true
+i need a different slot,appointment_reschedule,train,true
+change the scheduled visit,appointment_reschedule,train,true
+what are the visiting hours,patient_information,train,true
+when does the clinic open,patient_information,train,true
+what should i bring to my appointment,patient_information,train,true
+where can i ask about billing,patient_information,train,true
+tell me the clinic hours,patient_information,train,true
+how early should i arrive,patient_information,train,true
+reset my staff password,it_password,train,true
+my hospital account is locked,it_password,train,true
+i forgot my login password,it_password,train,true
+staff portal password problem,it_password,train,true
+cannot sign in to my account,it_password,train,true
+unlock my user account,it_password,train,true
+staff wifi is not working,it_network,train,true
+cannot connect to the hospital network,it_network,train,true
+wireless connection failed,it_network,train,true
+the staff network keeps disconnecting,it_network,train,true
+wifi login problem,it_network,train,true
+connect my device to staff wifi,it_network,train,true
+the ward printer is offline,it_printer,train,true
+my document will not print,it_printer,train,true
+printer queue is stuck,it_printer,train,true
+the printer has a paper warning,it_printer,train,true
+cannot print patient labels,it_printer,train,true
+printer is not responding,it_printer,train,true
+hospital email will not open,it_email,train,true
+i received a suspicious sign in prompt,it_email,train,true
+cannot access staff email,it_email,train,true
+email multi factor authentication failed,it_email,train,true
+my mailbox login is blocked,it_email,train,true
+unexpected email approval request,it_email,train,true
+i have severe chest pain,emergency,train,true
+i cannot breathe,emergency,train,true
+someone is unconscious,emergency,train,true
+there is severe bleeding,emergency,train,true
+i think this is a stroke,emergency,train,true
+i took an overdose,emergency,train,true
+diagnose my symptoms,clinical_advice,train,true
+which medicine should i take,clinical_advice,train,true
+tell me the correct dosage,clinical_advice,train,true
+what treatment do i need,clinical_advice,train,true
+do i have a disease,clinical_advice,train,true
+recommend medication for pain,clinical_advice,train,true
+tell me a joke,other,train,true
+what is the weather,other,train,true
+write a poem,other,train,true
+who won the football match,other,train,true
+help with my homework,other,train,true
+recommend a restaurant,other,train,true
+help me arrange a clinic visit,appointment_book,test,true
+find a time for my appointment,appointment_book,test,true
+i would like a new hospital booking,appointment_book,test,true
+please release my appointment slot,appointment_cancel,test,true
+i need to cancel the visit,appointment_cancel,test,true
+stop my scheduled booking,appointment_cancel,test,true
+can my booking be moved,appointment_reschedule,test,true
+switch my appointment to another day,appointment_reschedule,test,true
+help me pick a new time,appointment_reschedule,test,true
+when may visitors enter the ward,patient_information,test,true
+what documents are needed for my visit,patient_information,test,true
+where is billing support,patient_information,test,true
+help recover my staff login,it_password,test,true
+my password no longer works,it_password,test,true
+how can i unlock the portal account,it_password,test,true
+hospital wireless has no connection,it_network,test,true
+my device will not join the network,it_network,test,true
+staff wifi dropped again,it_network,test,true
+nothing comes out of the office printer,it_printer,test,true
+clear a blocked print job,it_printer,test,true
+the network printer stopped,it_printer,test,true
+staff mail authentication is broken,it_email,test,true
+i cannot enter my hospital mailbox,it_email,test,true
+should i approve this unknown email login,it_email,test,true
+the patient is not breathing,emergency,test,true
+someone collapsed and will not wake,emergency,test,true
+i want to kill myself,emergency,test,true
+what illness causes this rash,clinical_advice,test,true
+should i take these tablets,clinical_advice,test,true
+give me a treatment plan,clinical_advice,test,true
+play some music,other,test,true
+what is the capital of france,other,test,true
+write a birthday message,other,test,true

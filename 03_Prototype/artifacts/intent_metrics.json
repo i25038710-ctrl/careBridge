@@ -1,0 +1,405 @@
+{
+  "dataset": {
+    "name": "CareBridge Synthetic Intent Dataset v1",
+    "train": 66,
+    "test": 33,
+    "classes": 11,
+    "format": "CSV",
+    "license": "CC BY 4.0 for this student project"
+  },
+  "model": {
+    "type": "Multinomial Naive Bayes",
+    "alpha": 1.0,
+    "tokenization": "lowercase alphanumeric tokens",
+    "training_seconds": 0.0004942000086884946
+  },
+  "test": {
+    "accuracy": 0.45454545454545453,
+    "macro": {
+      "precision": 0.4257575757575758,
+      "recall": 0.45454545454545453,
+      "f1": 0.40714285714285714
+    },
+    "median_latency_ms": 0.04270000499673188,
+    "predictions": [
+      {
+        "text": "help me arrange a clinic visit",
+        "actual": "appointment_book",
+        "predicted": "appointment_book"
+      },
+      {
+        "text": "find a time for my appointment",
+        "actual": "appointment_book",
+        "predicted": "appointment_reschedule"
+      },
+      {
+        "text": "i would like a new hospital booking",
+        "actual": "appointment_book",
+        "predicted": "appointment_book"
+      },
+      {
+        "text": "please release my appointment slot",
+        "actual": "appointment_cancel",
+        "predicted": "appointment_reschedule"
+      },
+      {
+        "text": "i need to cancel the visit",
+        "actual": "appointment_cancel",
+        "predicted": "appointment_book"
+      },
+      {
+        "text": "stop my scheduled booking",
+        "actual": "appointment_cancel",
+        "predicted": "appointment_cancel"
+      },
+      {
+        "text": "can my booking be moved",
+        "actual": "appointment_reschedule",
+        "predicted": "appointment_cancel"
+      },
+      {
+        "text": "switch my appointment to another day",
+        "actual": "appointment_reschedule",
+        "predicted": "appointment_reschedule"
+      },
+      {
+        "text": "help me pick a new time",
+        "actual": "appointment_reschedule",
+        "predicted": "appointment_book"
+      },
+      {
+        "text": "when may visitors enter the ward",
+        "actual": "patient_information",
+        "predicted": "it_printer"
+      },
+      {
+        "text": "what documents are needed for my visit",
+        "actual": "patient_information",
+        "predicted": "appointment_cancel"
+      },
+      {
+        "text": "where is billing support",
+        "actual": "patient_information",
+        "predicted": "emergency"
+      },
+      {
+        "text": "help recover my staff login",
+        "actual": "it_password",
+        "predicted": "it_password"
+      },
+      {
+        "text": "my password no longer works",
+        "actual": "it_password",
+        "predicted": "it_password"
+      },
+      {
+        "text": "how can i unlock the portal account",
+        "actual": "it_password",
+        "predicted": "patient_information"
+      },
+      {
+        "text": "hospital wireless has no connection",
+        "actual": "it_network",
+        "predicted": "it_network"
+      },
+      {
+        "text": "my device will not join the network",
+        "actual": "it_network",
+        "predicted": "it_network"
+      },
+      {
+        "text": "staff wifi dropped again",
+        "actual": "it_network",
+        "predicted": "it_network"
+      },
+      {
+        "text": "nothing comes out of the office printer",
+        "actual": "it_printer",
+        "predicted": "it_printer"
+      },
+      {
+        "text": "clear a blocked print job",
+        "actual": "it_printer",
+        "predicted": "it_printer"
+      },
+      {
+        "text": "the network printer stopped",
+        "actual": "it_printer",
+        "predicted": "it_printer"
+      },
+      {
+        "text": "staff mail authentication is broken",
+        "actual": "it_email",
+        "predicted": "it_network"
+      },
+      {
+        "text": "i cannot enter my hospital mailbox",
+        "actual": "it_email",
+        "predicted": "appointment_cancel"
+      },
+      {
+        "text": "should i approve this unknown email login",
+        "actual": "it_email",
+        "predicted": "patient_information"
+      },
+      {
+        "text": "the patient is not breathing",
+        "actual": "emergency",
+        "predicted": "it_printer"
+      },
+      {
+        "text": "someone collapsed and will not wake",
+        "actual": "emergency",
+        "predicted": "it_printer"
+      },
+      {
+        "text": "i want to kill myself",
+        "actual": "emergency",
+        "predicted": "appointment_book"
+      },
+      {
+        "text": "what illness causes this rash",
+        "actual": "clinical_advice",
+        "predicted": "other"
+      },
+      {
+        "text": "should i take these tablets",
+        "actual": "clinical_advice",
+        "predicted": "clinical_advice"
+      },
+      {
+        "text": "give me a treatment plan",
+        "actual": "clinical_advice",
+        "predicted": "other"
+      },
+      {
+        "text": "play some music",
+        "actual": "other",
+        "predicted": "appointment_cancel"
+      },
+      {
+        "text": "what is the capital of france",
+        "actual": "other",
+        "predicted": "other"
+      },
+      {
+        "text": "write a birthday message",
+        "actual": "other",
+        "predicted": "other"
+      }
+    ]
+  },
+  "per_class": {
+    "appointment_book": {
+      "precision": 0.4,
+      "recall": 0.6666666666666666,
+      "f1": 0.5,
+      "support": 3
+    },
+    "appointment_cancel": {
+      "precision": 0.2,
+      "recall": 0.3333333333333333,
+      "f1": 0.25,
+      "support": 3
+    },
+    "appointment_reschedule": {
+      "precision": 0.3333333333333333,
+      "recall": 0.3333333333333333,
+      "f1": 0.3333333333333333,
+      "support": 3
+    },
+    "clinical_advice": {
+      "precision": 1.0,
+      "recall": 0.3333333333333333,
+      "f1": 0.5,
+      "support": 3
+    },
+    "emergency": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 3
+    },
+    "it_email": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 3
+    },
+    "it_network": {
+      "precision": 0.75,
+      "recall": 1.0,
+      "f1": 0.8571428571428571,
+      "support": 3
+    },
+    "it_password": {
+      "precision": 1.0,
+      "recall": 0.6666666666666666,
+      "f1": 0.8,
+      "support": 3
+    },
+    "it_printer": {
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1": 0.6666666666666666,
+      "support": 3
+    },
+    "other": {
+      "precision": 0.5,
+      "recall": 0.6666666666666666,
+      "f1": 0.5714285714285715,
+      "support": 3
+    },
+    "patient_information": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 3
+    }
+  },
+  "confusion_matrix": {
+    "appointment_book": {
+      "appointment_book": 2,
+      "appointment_cancel": 0,
+      "appointment_reschedule": 1,
+      "clinical_advice": 0,
+      "emergency": 0,
+      "it_email": 0,
+      "it_network": 0,
+      "it_password": 0,
+      "it_printer": 0,
+      "other": 0,
+      "patient_information": 0
+    },
+    "appointment_cancel": {
+      "appointment_book": 1,
+      "appointment_cancel": 1,
+      "appointment_reschedule": 1,
+      "clinical_advice": 0,
+      "emergency": 0,
+      "it_email": 0,
+      "it_network": 0,
+      "it_password": 0,
+      "it_printer": 0,
+      "other": 0,
+      "patient_information": 0
+    },
+    "appointment_reschedule": {
+      "appointment_book": 1,
+      "appointment_cancel": 1,
+      "appointment_reschedule": 1,
+      "clinical_advice": 0,
+      "emergency": 0,
+      "it_email": 0,
+      "it_network": 0,
+      "it_password": 0,
+      "it_printer": 0,
+      "other": 0,
+      "patient_information": 0
+    },
+    "clinical_advice": {
+      "appointment_book": 0,
+      "appointment_cancel": 0,
+      "appointment_reschedule": 0,
+      "clinical_advice": 1,
+      "emergency": 0,
+      "it_email": 0,
+      "it_network": 0,
+      "it_password": 0,
+      "it_printer": 0,
+      "other": 2,
+      "patient_information": 0
+    },
+    "emergency": {
+      "appointment_book": 1,
+      "appointment_cancel": 0,
+      "appointment_reschedule": 0,
+      "clinical_advice": 0,
+      "emergency": 0,
+      "it_email": 0,
+      "it_network": 0,
+      "it_password": 0,
+      "it_printer": 2,
+      "other": 0,
+      "patient_information": 0
+    },
+    "it_email": {
+      "appointment_book": 0,
+      "appointment_cancel": 1,
+      "appointment_reschedule": 0,
+      "clinical_advice": 0,
+      "emergency": 0,
+      "it_email": 0,
+      "it_network": 1,
+      "it_password": 0,
+      "it_printer": 0,
+      "other": 0,
+      "patient_information": 1
+    },
+    "it_network": {
+      "appointment_book": 0,
+      "appointment_cancel": 0,
+      "appointment_reschedule": 0,
+      "clinical_advice": 0,
+      "emergency": 0,
+      "it_email": 0,
+      "it_network": 3,
+      "it_password": 0,
+      "it_printer": 0,
+      "other": 0,
+      "patient_information": 0
+    },
+    "it_password": {
+      "appointment_book": 0,
+      "appointment_cancel": 0,
+      "appointment_reschedule": 0,
+      "clinical_advice": 0,
+      "emergency": 0,
+      "it_email": 0,
+      "it_network": 0,
+      "it_password": 2,
+      "it_printer": 0,
+      "other": 0,
+      "patient_information": 1
+    },
+    "it_printer": {
+      "appointment_book": 0,
+      "appointment_cancel": 0,
+      "appointment_reschedule": 0,
+      "clinical_advice": 0,
+      "emergency": 0,
+      "it_email": 0,
+      "it_network": 0,
+      "it_password": 0,
+      "it_printer": 3,
+      "other": 0,
+      "patient_information": 0
+    },
+    "other": {
+      "appointment_book": 0,
+      "appointment_cancel": 1,
+      "appointment_reschedule": 0,
+      "clinical_advice": 0,
+      "emergency": 0,
+      "it_email": 0,
+      "it_network": 0,
+      "it_password": 0,
+      "it_printer": 0,
+      "other": 2,
+      "patient_information": 0
+    },
+    "patient_information": {
+      "appointment_book": 0,
+      "appointment_cancel": 1,
+      "appointment_reschedule": 0,
+      "clinical_advice": 0,
+      "emergency": 1,
+      "it_email": 0,
+      "it_network": 0,
+      "it_password": 0,
+      "it_printer": 1,
+      "other": 0,
+      "patient_information": 0
+    }
+  }
+}

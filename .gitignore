@@ -1,0 +1,22 @@
+# Secrets and local configuration
+**/.env
+**/.env.*
+!**/.env.example
+
+# Python and test artefacts
+**/__pycache__/
+**/*.py[cod]
+**/.pytest_cache/
+**/.test_tmp*/
+**/.venv/
+
+# Local runtime data and QA intermediates
+**/*.db
+**/qa_render/
+**/template-*-render/
+02_Report/.qa/
+02_Report/*_Draft.docx
+
+# Office temporary files
+**/~$*.docx
+**/~$*.pptx
