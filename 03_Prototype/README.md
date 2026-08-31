@@ -78,7 +78,8 @@ An administrator whose Telegram numeric ID is listed in `TELEGRAM_ADMIN_IDS` can
 /unregister_doctor +60123456789
 ```
 
-Users can run `/whoami` to confirm their assigned role. Telegram conversations use the same
+Run `/myid` to obtain the numeric ID needed for `TELEGRAM_ADMIN_IDS`. Users can run `/whoami`
+to confirm their assigned role. Telegram conversations use the same
 natural-language workflow and SQLite database as the Streamlit application.
 
 ## Test

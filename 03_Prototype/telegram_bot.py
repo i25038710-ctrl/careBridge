@@ -91,6 +91,13 @@ async def whoami(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     await message.reply_text(f"Role: {profile['role_type']}\nAlias: {profile['user_alias']}")
 
 
+async def myid(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+    user = update.effective_user
+    message = update.effective_message
+    if user and message:
+        await message.reply_text(f"Your Telegram administrator ID is: {user.id}")
+
+
 async def register_doctor(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     user = update.effective_user
     message = update.effective_message
@@ -160,6 +167,7 @@ def build_application() -> Application:
         raise RuntimeError("TELEGRAM_BOT_TOKEN is not configured in .env.")
     app = Application.builder().token(token).build()
     app.add_handler(CommandHandler("start", start))
+    app.add_handler(CommandHandler("myid", myid))
     app.add_handler(CommandHandler("whoami", whoami))
     app.add_handler(CommandHandler("register_doctor", register_doctor))
     app.add_handler(CommandHandler("unregister_doctor", unregister_doctor))
